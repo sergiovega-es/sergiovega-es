@@ -666,6 +666,22 @@
     return done === boxes.length && done > 0;
   }
   var n = 0, iv = setInterval(function(){ n++; if (fix() || n > 40) clearInterval(iv); }, 500);
+  // Si MailerLite falla al dar de alta («Something went wrong»), aviso en español con alternativas.
+  var WA = 'https://wa.me/34672907594?text=' + encodeURIComponent('Hola Sergio, mándame la guía de las 4 formas.');
+  var MAIL = 'mailto:sergio@sergiovega.es?subject=' + encodeURIComponent('Mándame la guía de las 4 formas');
+  function errs(){
+    var es = document.querySelectorAll('.ml-embedded .ml-server-error');
+    for (var k = 0; k < es.length; k++) {
+      var e = es[k];
+      if (e.getAttribute('data-sv') !== '1' && /\S/.test(e.textContent)) {
+        e.setAttribute('data-sv', '1');
+        e.innerHTML = 'No ha salido. Vuelve a pulsar el botón, o pídemela por <a href="' + WA + '" target="_blank" rel="noopener" style="color:inherit;font-weight:700">WhatsApp</a> o por <a href="' + MAIL + '" style="color:inherit;font-weight:700">correo</a> y te la mando yo.';
+        try { if (typeof fbq === 'function') fbq('trackCustom', 'DxMLServerError'); } catch(x){}
+      }
+      if (!/\S/.test(e.textContent)) e.removeAttribute('data-sv');
+    }
+  }
+  try { new MutationObserver(errs).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch(x){ setInterval(errs, 700); }
 })();
 </script>
 <!-- /SV-AJUSTES-FORM -->
