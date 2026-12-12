@@ -411,6 +411,13 @@
     .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
   }
 </style>
+<style>
+  .testis { padding: 60px 0; background: var(--cream); }
+  .testis-inner { max-width: 720px; margin: 0 auto; }
+  .testis .label { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--orange); margin-bottom: 18px; text-align: center; }
+  .testis blockquote { margin: 0 0 18px; padding: 14px 18px; background: #fff; border-left: 3px solid var(--orange); font-size: 17px; line-height: 1.5; color: var(--ink); }
+  .testis cite { display: block; margin-top: 6px; font-style: normal; font-size: 14px; color: var(--ink-mute); }
+</style>
 </head>
 <body>
 
@@ -427,16 +434,17 @@
     <div>
       <div class="hero-label">GRATIS · CON FACTURAS REALES · SIN LLAMADAS</div>
       <h1>Si tu negocio paga la luz de más, <span class="highlight">nadie te va a avisar</span>.</h1>
-      <p class="hero-sub">10 minutos. Facturas reales. Las 4 formas silenciosas en que un negocio paga la luz de más.</p>
-      <ul class="hero-bullets">
-        <li><span>Facturas reales de negocios: <strong>más de 4.000 €, 396 € y 150 €</strong> al año que no tenían por qué salir. Anónimas.</span></li>
-        <li><span>Si tu factura está bien, la guía <strong>te lo dice</strong>. Sin dramas y sin presión.</span></li>
-      </ul>
+      <p class="hero-sub">Con facturas reales. Para bares, tiendas, talleres y naves.</p>
       <!-- FORM IN HERO — direct conversion, no scroll needed -->
       <div class="hero-form-wrap">
-        <div class="ml-embedded" data-form="3eRhnd"></div>
-        <p class="hero-form-note">13 páginas · Gratis · En tu correo en un minuto</p>
+        <div class="ml-embedded" data-form="3eRhnd"></div>        <p class="hero-form-note">13 páginas · Gratis · En tu correo en un minuto</p>
       </div>
+
+      <ul class="hero-bullets" style="margin-top:22px">
+        <li><span>En una pequeña empresa, en un mes flojo, una sola línea se llevaba <strong>155,05&nbsp;€ de 295,02&nbsp;€ sin&nbsp;IVA</strong>. Más de la mitad, y se paga aunque no vendas.</span></li>
+        <li><span>Facturas reales de negocios: <strong>133&nbsp;€</strong> en una nave pequeña, <strong>395&nbsp;€</strong> en una empresa de 33&nbsp;kW y <strong>4.245&nbsp;€</strong> en una pequeña fábrica. Al año, sin impuestos, que no tenían por qué salir. Anónimas.</span></li>
+        <li><span>¿Tienes 15 kW o menos, como casi todos los bares y tiendas? La guía te dice <strong>qué te afecta y qué no</strong>. Y si tu factura está bien, también te lo dice.</span></li>
+      </ul>
     </div>
     <div>
       <div class="pdf-mockup">
@@ -473,25 +481,37 @@
     <div class="patterns">
       <div class="pattern-card">
         <div class="pattern-num">01</div>
-        <h3>La potencia que no usas</h3>
-        <p>Pagas cada día una potencia que tu negocio no llega a pedir nunca. Abras o no. En una pequeña fábrica, más de 4.000 € al año. Verás la factura real y por qué no se ve a simple vista.</p>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#E94E1B;margin:-4px 0 6px">CUALQUIER NEGOCIO</div><h3>La potencia que no usas</h3>
+        <p>Pagas cada día una potencia que tu negocio no llega a pedir nunca. Abras o no. En una pequeña fábrica, 4.245 € al año sin impuestos. Verás la factura real y por qué no se ve a simple vista.</p>
       </div>
       <div class="pattern-card">
         <div class="pattern-num">02</div>
-        <h3>La potencia cara</h3>
-        <p>En contratos de más de 15 kW, el mismo kW cuesta muy distinto según la compañía. En una pequeña empresa de 33 kW, un 28 % más cara: unos 396 € al año.</p>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#E94E1B;margin:-4px 0 6px">SI TIENES MÁS DE 15 KW</div><h3>La potencia cara</h3>
+        <p>En contratos de más de 15 kW, el mismo kW cuesta muy distinto según la compañía. En una pequeña empresa de 33 kW, un 28 % más cara: 395 € al año sin impuestos.</p>
       </div>
       <div class="pattern-card">
         <div class="pattern-num">03</div>
-        <h3>La reactiva</h3>
-        <p>Un recargo que llega todos los meses en contratos de más de 15 kW y que casi nadie sabe qué es. Tiene arreglo, y se arregla una vez.</p>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#E94E1B;margin:-4px 0 6px">SI TIENES MÁS DE 15 KW</div><h3>La reactiva</h3>
+        <p>Un recargo que llega todos los meses en contratos de más de 15 kW y que casi nadie sabe qué es: 13,34 € en un solo mes. Tiene arreglo, y se arregla una vez.</p>
       </div>
       <div class="pattern-card">
         <div class="pattern-num">04</div>
-        <h3>El precio que nadie vigila</h3>
-        <p>Precio de mercado sin control, renovaciones que llegan solas y cargos que no son luz. En la misma fábrica, el kWh casi se dobló en tres meses.</p>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#E94E1B;margin:-4px 0 6px">CUALQUIER NEGOCIO</div><h3>El precio que nadie vigila</h3>
+        <p>Renovaciones que llegan solas, precios que suben sin avisar y cargos que no son luz. En la misma fábrica, el kWh casi se dobló en tres meses.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testis">
+  <div class="container testis-inner">
+    <div class="label">LO QUE ME DICEN</div>
+    <blockquote>«Sí, id con este Sergio, nos ayudó mucho.»<cite>La dueña de un pequeño hotel.</cite></blockquote>
+    <blockquote>«…la factura de luz más baja que hemos pagado desde que llegamos en mayo de 2023. ¡Estamos encantados!»<cite>Una clienta, con su primera factura.</cite></blockquote>
+    <blockquote>«Has cumplido lo que dijiste.»<cite>Un cliente, después de su primera factura.</cite></blockquote>
+    <blockquote>«No podía haber sido más fácil.»<cite>Una clienta, al terminar el cambio.</cite></blockquote>
+    <blockquote>«Qué alivio saber que está bien.»<cite>Una clienta a la que le dije que no cambiara.</cite></blockquote>
   </div>
 </section>
 
@@ -514,7 +534,6 @@
     <p>La primera factura de luz de un negocio que leí despacio fue la de una pequeña fábrica que conozco por dentro. Pagaba 173 kW de potencia todos los días del año. Su pico más alto fue de 72.</p>
     <p>Después leí las de otros negocios y salían las mismas cuatro cosas. Las he escrito en esta guía, con las facturas delante.</p>
     <p>Es gratis. Si después quieres que mire la tuya, me la mandas y te digo lo que veo. Si está bien, también te lo digo. Si te ayuda, con eso me vale.</p>
-    <p><em>«Yes go with this guy Sergio, he helped us a lot!»</em> La dueña de un pequeño hotel con el que trabajo, en un comentario en Facebook.</p>
     <p class="role">Español / English · Avda. Maisonnave 41 · 03003 Alicante</p>
   </div>
 </section>
@@ -626,6 +645,31 @@
   })();
 </script>
 
+<!-- SV-AJUSTES-FORM (Fable, 12/12/2026): textos y color del formulario de MailerLite 3eRhnd sin tocar MailerLite -->
+<style>
+  .ml-embedded .ml-form-embedSubmit button.primary { background-color: #E94E1B !important; border-color: #E94E1B !important; color: #fff !important; }
+</style>
+<script>
+(function(){
+  function fix(){
+    var boxes = document.querySelectorAll('.ml-embedded'), done = 0;
+    for (var i = 0; i < boxes.length; i++) {
+      var f = boxes[i]; if (!f.querySelector('form')) continue; done++;
+      var b = f.querySelector('.ml-form-embedSubmit button.primary'); if (b) { b.textContent = 'Quiero la guía gratis'; b.style.setProperty('background-color','#E94E1B','important'); b.style.setProperty('border-color','#E94E1B','important'); b.style.setProperty('color','#fff','important'); }
+      var ps = f.querySelectorAll('p');
+      for (var j = 0; j < ps.length; j++) {
+        var t = ps[j].textContent;
+        if (/Te llega la gu/.test(t)) ps[j].innerHTML = 'Te llega la guía y algún correo mío. Baja cuando quieras. <a href="/privacy" style="color:inherit">Privacidad</a>.';
+        if (/en 24 horas/.test(t)) ps[j].innerHTML = ps[j].innerHTML.replace('en 24 horas', 'el mismo día');
+      }
+    }
+    return done === boxes.length && done > 0;
+  }
+  var n = 0, iv = setInterval(function(){ n++; if (fix() || n > 40) clearInterval(iv); }, 500);
+})();
+</script>
+<!-- /SV-AJUSTES-FORM -->
+
 <!-- SV-FALLBACK-FORM (Fable, 02/11/2026) -->
 <!-- Si el formulario de MailerLite no aparece (bloqueadores, protección de rastreo,
      navegador interno de Facebook), mostramos uno propio que envía al MISMO formulario
@@ -636,7 +680,7 @@
   .sv-fb form { display: flex; flex-direction: column; gap: 10px; margin: 0; }
   .sv-fb button {
     width: 100%; padding: 15px 16px; border: 0; border-radius: 4px;
-    background: #111; color: #fff; font-size: 16px; font-weight: 700;
+    background: #E94E1B; color: #fff; font-size: 16px; font-weight: 700;
     font-family: inherit; cursor: pointer;
   }
   .sv-fb button[disabled] { opacity: .6; cursor: default; }
@@ -663,8 +707,8 @@
       w.innerHTML =
         '<form novalidate>' +
           '<input type="email" name="sv-email" placeholder="Tu correo" autocomplete="email" inputmode="email" required>' +
-          '<button type="submit">Mándame la guía</button>' +
-          '<p class="sv-fb-note">Te llega la guía y algún correo mío sobre la luz de los negocios. Te das de baja cuando quieras. <a href="/privacy">Privacidad</a>. ' + ALT + '</p>' +
+          '<button type="submit">Quiero la guía gratis</button>' +
+          '<p class="sv-fb-note">Te llega la guía y algún correo mío. Baja cuando quieras. <a href="/privacy">Privacidad</a>. ' + ALT + '</p>' +
           '<p class="sv-fb-msg" aria-live="polite"></p>' +
         '</form>';
       var f = w.querySelector('form'), inp = w.querySelector('input'), btn = w.querySelector('button'), msg = w.querySelector('.sv-fb-msg');
@@ -682,14 +726,14 @@
               f.querySelector('input').style.display = 'none'; btn.style.display = 'none';
               msg.className = 'sv-fb-msg ok';
               var WABILL = 'https://wa.me/34672907594?text=' + encodeURIComponent('Hola Sergio, te mando la factura de la luz de mi negocio');
-              msg.innerHTML = '<strong>Hecho. La guía va de camino a tu correo</strong> (si en un minuto no está, mira en spam).<br><br>¿Tienes tu factura a mano? No hace falta esperar a la guía: mándamela por WhatsApp y en 24 horas te digo por escrito cuánto pagas de más.<br><br><a href="' + WABILL + '" target="_blank" rel="noopener" style="display:inline-block;padding:12px 18px;background:#25D366;color:#fff;border-radius:4px;text-decoration:none;font-weight:700;">Mandar mi factura por WhatsApp</a>';
+              msg.innerHTML = '<strong>Hecho. La guía va de camino a tu correo</strong> (si en un minuto no está, mira en spam).<br><br>¿Tienes tu factura a mano? No hace falta esperar a la guía: mándamela por WhatsApp y el mismo día te digo por escrito cuánto pagas de más.<br><br><a href="' + WABILL + '" target="_blank" rel="noopener" style="display:inline-block;padding:12px 18px;background:#25D366;color:#fff;border-radius:4px;text-decoration:none;font-weight:700;">Mandar mi factura por WhatsApp</a>';
               lead(); sig('DxFallbackSuccess');
             } else {
               throw new Error('ml');
             }
           })
           .catch(function(){
-            btn.disabled = false; btn.textContent = 'Mándame la guía';
+            btn.disabled = false; btn.textContent = 'Quiero la guía gratis';
             msg.className = 'sv-fb-msg err';
             msg.innerHTML = 'No ha salido desde este móvil. Pídemela por <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp</a> o por <a href="' + MAIL + '">correo</a> y te la mando yo.';
             sig('DxFallbackError');
