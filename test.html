@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Pagas la luz de más? Test de 1 minuto | Sergio Vega</title>
+<meta name="description" content="Test gratis de 1 minuto: 7 preguntas de sí o no para saber si tu casa paga la luz de más.">
+<meta property="og:title" content="¿Pagas la luz de más? Test de 1 minuto.">
+<meta property="og:description" content="7 preguntas de sí o no. Sin la factura delante. Gratis.">
+<meta property="og:type" content="article">
+
+
+<!-- Meta Pixel Code -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1821994165872929');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1821994165872929&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<style>
+  :root {
+    --bg: #FAFAFA;
+    --ink: #111111;
+    --ink-soft: #444444;
+    --ink-mute: #777777;
+    --orange: #E94E1B;
+    --line: #E5E5E5;
+    --cream: #FFF6F2;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* HEADER */
+  header {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-weight: 700; font-size: 18px; }
+  .logo .dot { color: var(--orange); }
+  .header-link { color: var(--ink-mute); font-size: 14px; text-decoration: none; }
+  .header-link:hover { color: var(--orange); }
+
+  /* HERO */
+  .hero { padding: 48px 0 40px; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero-label {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 .highlight { color: var(--orange); }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+    max-width: 480px;
+  }
+  .hero-bullets {
+    list-style: none;
+    margin-bottom: 16px;
+  }
+  .hero-bullets li {
+    padding: 4px 0;
+    color: var(--ink-soft);
+    font-size: 15px;
+    display: flex;
+    align-items: start;
+    gap: 12px;
+  }
+  .hero-bullets li::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--orange);
+    flex-shrink: 0;
+    margin-top: 9px;
+  }
+  .hero-bullets strong { color: var(--ink); }
+
+  /* HERO FORM (inline, above the fold) */
+  .hero-form-wrap {
+    margin-top: 4px;
+    max-width: 460px;
+  }
+  .hero-form-wrap .ml-embedded {
+    width: 100%;
+  }
+  .hero-form-note {
+    font-size: 12px;
+    color: var(--ink-mute);
+    margin-top: 12px;
+    letter-spacing: 0.2px;
+  }
+
+  /* PDF MOCKUP */
+  .pdf-mockup {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 40px 32px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    transform: rotate(-2deg);
+  }
+  .pdf-mockup .mockup-label {
+    color: var(--orange);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 60px;
+  }
+  .pdf-mockup .mockup-title {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .pdf-mockup .mockup-title .o { color: var(--orange); }
+  .pdf-mockup .accent-bar {
+    width: 50px;
+    height: 3px;
+    background: var(--orange);
+    margin-top: 16px;
+    margin-bottom: 60px;
+  }
+  .pdf-mockup .mockup-foot {
+    color: var(--ink-mute);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  .pdf-mockup::before {
+    content: '13 páginas · Gratis';
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    background: var(--orange);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transform: rotate(3deg);
+  }
+
+  /* FORM */
+  .form-section {
+    background: white;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 80px 0;
+  }
+  .form-grid {
+    max-width: 560px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .form-grid h2 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .form-grid p {
+    color: var(--ink-soft);
+    margin-bottom: 40px;
+  }
+  form {
+    text-align: left;
+  }
+  .field { margin-bottom: 18px; }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  input[type="text"],
+  input[type="email"] {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-size: 15px;
+    font-family: inherit;
+    transition: border 0.2s;
+    background: white;
+    color: var(--ink);
+  }
+  input[type="text"]:focus,
+  input[type="email"]:focus {
+    outline: none;
+    border-color: var(--orange);
+  }
+  .checkbox-field {
+    margin: 24px 0;
+    display: flex;
+    align-items: start;
+    gap: 12px;
+  }
+  .checkbox-field input { margin-top: 4px; flex-shrink: 0; }
+  .checkbox-field label {
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin: 0;
+  }
+  .checkbox-field a {
+    color: var(--orange);
+    text-decoration: none;
+  }
+  .checkbox-field a:hover { text-decoration: underline; }
+  .btn-submit {
+    width: 100%;
+    background: var(--ink);
+    color: white;
+    border: none;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: inherit;
+    letter-spacing: 0.3px;
+  }
+  .btn-submit:hover { background: var(--orange); }
+  .form-note {
+    text-align: center;
+    color: var(--ink-mute);
+    font-size: 12px;
+    margin-top: 18px;
+  }
+
+  /* INSIDE THE GUIDE */
+  .inside { padding: 80px 0; }
+  .inside-title {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .inside-title .label {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .inside-title h2 {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .patterns {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .pattern-card {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 32px;
+    border-radius: 4px;
+    transition: transform 0.2s, border 0.2s;
+  }
+  .pattern-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--orange);
+  }
+  .pattern-num {
+    color: var(--orange);
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .pattern-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .pattern-card p {
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* WHO IS THIS FOR */
+  .who { padding: 60px 0; background: var(--cream); }
+  .who-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+  .who h2 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .who p {
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+  .who strong { color: var(--ink); }
+
+  /* AUTHOR */
+  .author { padding: 80px 0; border-top: 1px solid var(--line); }
+  .author-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .author .label {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .author h2 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+  }
+  .author p {
+    color: var(--ink-soft);
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+  .author .role {
+    color: var(--ink-mute);
+    font-size: 13px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: white;
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--ink-mute);
+  }
+  footer a { color: var(--ink-mute); text-decoration: none; }
+  footer a:hover { color: var(--orange); }
+  .footer-links { display: flex; gap: 20px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 800px) {
+    .hero { padding: 32px 0 24px; }
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .hero h1 { font-size: 34px; }
+    .pdf-mockup { padding: 32px 24px; transform: rotate(-1deg); }
+    .pdf-mockup .mockup-title { font-size: 22px; }
+    .patterns { grid-template-columns: 1fr; }
+    .form-grid h2 { font-size: 28px; }
+    .inside-title h2 { font-size: 28px; }
+    .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
+  }
+  .wa-alt { margin: 10px 0 0; font-size: 14px; line-height: 1.4; opacity: .85; }
+  .wa-alt a, .wa-bill a { color: #1E8E3E; font-weight: 700; text-decoration: underline; }
+  .wa-bill { margin-top: 18px; font-size: 16px; }
+</style>
+<style>
+  .testis { padding: 60px 0; background: var(--cream); }
+  .testis-inner { max-width: 720px; margin: 0 auto; }
+  .testis .label { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--orange); margin-bottom: 18px; text-align: center; }
+  .testis blockquote { margin: 0 0 18px; padding: 14px 18px; background: #fff; border-left: 3px solid var(--orange); font-size: 17px; line-height: 1.5; color: var(--ink); }
+  .testis cite { display: block; margin-top: 6px; font-style: normal; font-size: 14px; color: var(--ink-mute); }
+</style>
+</head>
+<style>
+  .quiz-hero { padding: 34px 0 10px; }
+  .quiz-kicker { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--orange); margin-bottom: 14px; }
+  .quiz-quote { font-size: 15px; color: var(--ink-mute); margin: 0 0 8px; }
+  .quiz-quote strong { color: var(--ink); }
+  .quiz-hero h1 { margin: 0 0 12px; }
+  .quiz-hero h1 .highlight { color: var(--orange); }
+  .quiz-sub { font-size: 18px; line-height: 1.5; color: var(--ink-mute); margin: 0 0 20px; }
+  .qcard { background: #fff; border: 1px solid #eee; border-radius: 10px; padding: 22px 18px; box-shadow: 0 6px 24px rgba(0,0,0,.06); margin-bottom: 30px; }
+  .qbtn { width: 100%; padding: 16px; border: 0; border-radius: 6px; background: #E94E1B; color: #fff; font-size: 17px; font-weight: 700; font-family: inherit; cursor: pointer; }
+  .qbtn.ghost { background: #fff; color: var(--ink); border: 2px solid #ddd; }
+  .qprog { height: 6px; background: #f1f1f1; border-radius: 3px; overflow: hidden; margin-bottom: 14px; }
+  .qprog i { display: block; height: 100%; width: 0; background: #E94E1B; transition: width .25s; }
+  .qn { font-size: 13px; color: var(--ink-mute); margin-bottom: 8px; }
+  .qq { font-size: 21px; line-height: 1.35; font-weight: 700; margin: 0 0 18px; min-height: 84px; }
+  .qrow { display: flex; gap: 10px; }
+  .qrow .qbtn { flex: 1; }
+  .qscore { font-size: 40px; font-weight: 800; color: #E94E1B; margin: 4px 0; }
+  .qcard input[type=email] { width: 100%; padding: 15px 14px; font-size: 17px; border: 1px solid #ccc; border-radius: 6px; margin: 6px 0 10px; font-family: inherit; }
+  .qnote { font-size: 13px; color: #666; margin: 8px 0 0; line-height: 1.5; }
+  .qmsg { font-size: 15px; margin: 8px 0 0; }
+  .qmsg.err { color: #b42318; }
+  .qres { font-size: 18px; line-height: 1.55; margin: 6px 0 14px; }
+  .qok { color: #1a7f37; font-weight: 700; }
+  .wa-alt { margin: 12px 0 0; font-size: 14px; line-height: 1.4; }
+  .wa-alt a, .wa-bill a { color: #1E8E3E; font-weight: 700; text-decoration: underline; }
+  .wa-bill { margin-top: 18px; font-size: 16px; }
+  .qback { background: none; border: 0; color: var(--ink-mute); font-size: 14px; margin-top: 12px; cursor: pointer; text-decoration: underline; font-family: inherit; }
+</style>
+</head>
+<body>
+
+
+<header>
+  <div class="container header-inner">
+    <div class="logo">Sergio Vega<span class="dot">.</span></div>
+    <a href="https://sergiovega.es" class="header-link">sergiovega.es</a>
+  </div>
+</header>
+
+<section class="quiz-hero">
+  <div class="container" style="max-width:640px">
+    <div class="quiz-kicker">GRATIS · 1 MINUTO · SIN LA FACTURA DELANTE</div>
+    <p class="quiz-quote">Mi padre pagó 113&nbsp;€ <strong>por algo que nunca firmó.</strong></p>
+    <h1>¿Pagas la luz de más? <span class="highlight">Descúbrelo en 1&nbsp;minuto.</span></h1>
+    <p class="quiz-sub">7 preguntas de sí o no. No hace falta buscar la factura: basta con conocer tu casa.</p>
+
+    <div class="qcard" id="quiz">
+      <div id="q-start">
+        <button class="qbtn" id="q-go" type="button">Empezar el test</button>
+        <p class="qnote">Al final te digo qué significa tu resultado y qué mirar en tu factura.</p>
+      </div>
+      <div id="q-ask" hidden>
+        <div class="qprog"><i id="q-bar"></i></div>
+        <div class="qn" id="q-n"></div>
+        <p class="qq" id="q-text"></p>
+        <div class="qrow">
+          <button class="qbtn" type="button" data-a="1">Sí, me pasa</button>
+          <button class="qbtn ghost" type="button" data-a="0">No</button>
+        </div>
+        <button class="qback" id="q-back" type="button" hidden>← Volver a la anterior</button>
+      </div>
+      <div id="q-gate" hidden>
+        <div class="qn">Test terminado</div>
+        <div>Has marcado</div>
+        <div class="qscore"><span id="q-score">0</span> de 7</div>
+        <p class="qres">Déjame tu correo y te mando <strong>qué significa tu resultado</strong> y la guía con las 4 formas en que una casa paga la luz de más, con facturas reales.</p>
+        <form id="q-form" novalidate>
+          <input type="email" id="q-email" placeholder="Tu correo" autocomplete="email" inputmode="email" required>
+          <button class="qbtn" type="submit" id="q-send">Ver mi resultado</button>
+          <p class="qmsg" id="q-msg" aria-live="polite"></p>
+        </form>
+        <p class="qnote">Solo tu correo. Te llega el resultado, la guía y algún correo mío. Baja cuando quieras. <a href="/privacy">Privacidad</a>.</p>
+        <p class="wa-alt">¿Te va mejor WhatsApp? <a href="https://wa.me/34672907594?text=Hola%20Sergio%2C%20te%20mando%20una%20foto%20de%20mi%20factura%20de%20la%20luz%20(test)" target="_blank" rel="noopener" data-wa="gate">Mándame una foto de tu factura</a> y te digo cómo está.</p>
+      </div>
+      <div id="q-done" hidden>
+        <p class="qok">Hecho. Te va al correo el resultado y la guía (si en un minuto no está, mira en spam).</p>
+        <div>Has marcado <strong><span id="q-score2">0</span> de 7</strong>.</div>
+        <p class="qres" id="q-band"></p>
+        <p class="qres">¿Tienes la factura a mano? No hace falta esperar: <a href="https://wa.me/34672907594?text=Hola%20Sergio%2C%20te%20mando%20una%20foto%20de%20mi%20factura%20de%20la%20luz%20(test)" target="_blank" rel="noopener" data-wa="done" style="color:#1E8E3E;font-weight:700">mándame una foto por WhatsApp</a> y el mismo día te digo cómo está. Si está bien, también te lo digo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testis">
+  <div class="container testis-inner">
+    <div class="label">LO QUE ME DICEN</div>
+    <blockquote>«Me salvaste de volverme loca.»<cite>La señora de los 235 €, al ver su factura siguiente.</cite></blockquote>
+    <blockquote>«…la factura de luz más baja que hemos pagado desde que llegamos en mayo de 2023. ¡Estamos encantados!»<cite>Una clienta, con su primera factura.</cite></blockquote>
+    <blockquote>«Has cumplido lo que dijiste.»<cite>Un cliente, después de su primera factura.</cite></blockquote>
+    <blockquote>«No podía haber sido más fácil.»<cite>Una clienta, al terminar el cambio.</cite></blockquote>
+    <blockquote>«Qué alivio saber que está bien.»<cite>Una clienta a la que le dije que no cambiara.</cite></blockquote>
+  </div>
+</section>
+
+<!-- AUTHOR -->
+<section class="author">
+  <div class="container author-inner">
+    <div class="label">SOBRE MÍ</div>
+    <h2>Soy Sergio.</h2>
+    <p>La primera factura de luz que leí despacio fue la de mi padre. Jubilado, cliente de la misma compañía desde hacía once años. A las tres líneas encontré un cargo de 8,08 € al mes que nunca había pedido.</p>
+    <p>Después leí las de vecinos, amigos y clientes, y salían las mismas cuatro cosas. Las he escrito en una guía, con las facturas delante. Leo cada factura yo, sin centralita ni comerciales.</p>
+    <p>Es gratis. Si después quieres que mire la tuya, me la mandas y te digo lo que veo. Si está bien, también te lo digo. Si te ayuda, con eso me vale.</p>
+    <p class="wa-bill">¿Prefieres saltarte el test? <a href="https://wa.me/34672907594?text=Hola%20Sergio%2C%20te%20mando%20la%20factura%20de%20la%20luz%20de%20mi%20casa%20(test)" target="_blank" rel="noopener" data-wa="factura">Mándame tu factura por WhatsApp</a> y el mismo día te digo cómo está. Si está bien, también te lo digo.</p>
+    <p class="role">Español / English · Avda. Maisonnave 41 · 03003 Alicante</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div>© 2026 Sergio Vega · Asesor energético</div>
+    <div class="footer-links">
+      <a href="/privacy">Privacidad</a>
+      <a href="/legal">Aviso legal</a>
+      <a href="https://sergiovega.es">Inicio</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var Q=[
+    'Pagas cada vez más y en casa no has cambiado nada.',
+    'Alguna factura te ha llegado mucho más alta sin que nadie te explicara por qué.',
+    'No sabes si tu precio es fijo o cambia cada mes.',
+    'Pagas algún servicio o mantenimiento con tu compañía de la luz y no recuerdas haberlo pedido.',
+    'En los meses en que casi no estás en casa, la factura baja poco.',
+    'Nadie ha mirado la potencia desde que entraste en la casa.',
+    'Tienes placas, piscina, termo eléctrico o coche eléctrico, y nadie ha revisado tu contrato pensando en eso.'
+  ];
+  var BANDS=[
+    '<strong>Probablemente estás bien.</strong> Si quieres confirmarlo, mándame la factura y te lo digo por escrito.',
+    '<strong>Es probable que alguna de las cuatro formas silenciosas te esté costando dinero.</strong> En la guía tienes cuáles son y en qué línea de la factura mirar.',
+    '<strong>Casi seguro que pagas de más en más de una línea.</strong> Merece la pena mirarla.'
+  ];
+  var URL='https://assets.mailerlite.com/jsonp/2452730/forms/206730825943745675/subscribe';
+  var i=0, ans=[];
+  function $(id){return document.getElementById(id);}
+  function sig(n,x){try{if(typeof fbq==='function')fbq('trackCustom',n,x||{});}catch(e){}}
+  function score(){var s=0;for(var k=0;k<ans.length;k++)s+=ans[k];return s;}
+  function band(s){return s<=1?BANDS[0]:(s<=3?BANDS[1]:BANDS[2]);}
+  function show(){
+    $('q-n').textContent='Pregunta '+(i+1)+' de 7 · ¿Te pasa?';
+    $('q-text').textContent=Q[i];
+    $('q-bar').style.width=Math.round(i/7*100)+'%';
+    $('q-back').hidden=(i===0);
+  }
+  $('q-go').addEventListener('click',function(){$('q-start').hidden=true;$('q-ask').hidden=false;i=0;ans=[];show();sig('TestStart');});
+  document.querySelectorAll('#q-ask [data-a]').forEach(function(b){
+    b.addEventListener('click',function(){
+      ans[i]=+b.getAttribute('data-a'); i++;
+      if(i<7){show();if(i===4)sig('TestHalf');}
+      else{$('q-bar').style.width='100%';$('q-ask').hidden=true;$('q-gate').hidden=false;$('q-score').textContent=score();sig('TestDone',{puntos:score()});}
+    });
+  });
+  $('q-back').addEventListener('click',function(){if(i>0){i--;ans.length=i;show();}});
+  $('q-form').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var v=($('q-email').value||'').trim(), msg=$('q-msg'), btn=$('q-send');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){msg.className='qmsg err';msg.textContent='Revisa el correo, falta algo.';return;}
+    btn.disabled=true;btn.textContent='Enviando...';msg.textContent='';
+    var body=new URLSearchParams();
+    body.append('fields[email]',v);body.append('fields[test_puntos]',String(score()));body.append('ml-submit','1');body.append('anticsrf','true');
+    fetch(URL,{method:'POST',body:body,headers:{'Accept':'application/json'}})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(!(j&&j.success))throw new Error('ml');
+        $('q-gate').hidden=true;$('q-done').hidden=false;$('q-score2').textContent=score();$('q-band').innerHTML=band(score());
+        try{if(typeof fbq==='function')fbq('track','Lead');}catch(e){}
+        sig('TestLead',{puntos:score()});
+      })
+      .catch(function(){
+        btn.disabled=false;btn.textContent='Ver mi resultado';msg.className='qmsg err';
+        msg.innerHTML='No ha salido desde este móvil. Vuelve a probar o mándame una foto de tu factura por <a href="https://wa.me/34672907594?text=Hola%20Sergio%2C%20te%20mando%20una%20foto%20de%20mi%20factura%20de%20la%20luz%20(test)" target="_blank" rel="noopener" data-wa="error">WhatsApp</a>.';
+        sig('TestSendError');
+      });
+  });
+})();
+document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[data-wa]'):null;if(!a)return;try{if(typeof fbq==='function'){fbq('track','Contact');fbq('trackCustom','WhatsAppClick',{donde:a.getAttribute('data-wa')});}}catch(e){}});
+</script>
+</body>
+</html>
