@@ -458,7 +458,7 @@
     <div class="quiz-kicker">GRATIS · 1 MINUTO · SIN LA FACTURA DELANTE</div>
     <p class="quiz-quote">41&nbsp;€ al mes de más. <strong>Misma casa, mismo consumo.</strong></p>
     <h1>¿Pagas la luz de más? <span class="highlight">Descúbrelo en 1&nbsp;minuto.</span></h1>
-    <p class="quiz-sub">7 preguntas de sí o no. No hace falta buscar la factura: basta con conocer tu casa.</p>
+    <p class="quiz-sub">7 preguntas: «lo sé» o «no lo sé». No hace falta buscar la factura. Cada «no lo sé» es una parte de tu factura que nadie está vigilando.</p>
 
     <div class="qcard" id="quiz">
       <div id="q-start">
@@ -470,14 +470,14 @@
         <div class="qn" id="q-n"></div>
         <p class="qq" id="q-text"></p>
         <div class="qrow">
-          <button class="qbtn" type="button" data-a="1">Sí, me pasa</button>
-          <button class="qbtn ghost" type="button" data-a="0">No</button>
+          <button class="qbtn" type="button" data-a="0">Sí, lo sé</button>
+          <button class="qbtn" type="button" data-a="1">No lo sé</button>
         </div>
         <button class="qback" id="q-back" type="button" hidden>← Volver a la anterior</button>
       </div>
       <div id="q-gate" hidden>
         <div class="qn">Test terminado</div>
-        <div>Has marcado</div>
+        <div>Cosas de tu factura que nadie vigila:</div>
         <div class="qscore"><span id="q-score">0</span> de 7</div>
         <p class="qres">Déjame tu correo y te mando <strong>qué significa tu resultado</strong> y la guía con las 4 formas en que una casa paga la luz de más, con facturas reales.</p>
         <form id="q-form" novalidate>
@@ -490,9 +490,10 @@
       </div>
       <div id="q-done" hidden>
         <p class="qok">Hecho. Te va al correo el resultado y la guía (si en un minuto no está, mira en spam).</p>
-        <div>Has marcado <strong><span id="q-score2">0</span> de 7</strong>.</div>
+        <div>Cosas de tu factura que nadie vigila: <strong><span id="q-score2">0</span> de 7</strong>.</div>
         <p class="qres" id="q-band"></p>
-        <p class="qres">¿Tienes la factura a mano? No hace falta esperar: <a href="https://wa.me/34672907594?text=Hola%20Sergio%2C%20te%20mando%20una%20foto%20de%20mi%20factura%20de%20la%20luz%20(test)" target="_blank" rel="noopener" data-wa="done" style="color:#1E8E3E;font-weight:700">mándame una foto por WhatsApp</a> y el mismo día te digo cómo está. Si está bien, también te lo digo.</p>
+        <p class="qres"><strong>La respuesta está en tu factura.</strong> Mándame una foto y el mismo día te digo por escrito si pagas algo de más. Si está bien, también te lo digo.</p>
+        <a class="qbtn" href="https://wa.me/34672907594?text=Hola%20Sergio%2C%20te%20mando%20una%20foto%20de%20mi%20factura%20de%20la%20luz%20(test)" target="_blank" rel="noopener" data-wa="done" style="display:block;text-align:center;text-decoration:none;background:#25A244;margin-top:6px">Mandar la foto por WhatsApp</a>
       </div>
     </div>
   </div>
@@ -537,27 +538,27 @@
 <script>
 (function(){
   var Q=[
-    'Pagas cada vez más y en casa no has cambiado nada.',
-    'Alguna factura te ha llegado mucho más alta sin que nadie te explicara por qué.',
-    'No sabes si tu precio es fijo o cambia cada mes.',
-    'Alguna vez te llamaron «de tu compañía» para mejorarte el precio y dijiste que sí.',
-    'En los meses en que casi no estás en casa, la factura baja poco.',
-    'Nadie ha mirado la potencia desde que entraste en la casa.',
-    'Tienes placas, piscina, termo eléctrico o coche eléctrico, y nadie ha revisado tu contrato pensando en eso.'
+    '¿Sabes cuánto pagas por cada kWh de luz?',
+    '¿Sabes si tu precio es fijo o cambia cada mes?',
+    '¿Sabes cuánto pagas al mes por la potencia, aunque no enciendas nada?',
+    '¿Sabes si todo lo que pagas en tu factura es luz?',
+    '¿Sabes cuándo se renueva tu contrato y qué precio tendrás después?',
+    '¿Sabes si este año pagas más o menos que el año pasado por el mismo consumo?',
+    '¿Sabes cuánto pagarías por la misma luz con otra tarifa?'
   ];
   var BANDS=[
-    '<strong>Probablemente estás bien.</strong> Si quieres confirmarlo, mándame la factura y te lo digo por escrito.',
-    '<strong>Es probable que alguna de las cuatro formas silenciosas te esté costando dinero.</strong> En la guía tienes cuáles son y en qué línea de la factura mirar.',
-    '<strong>Casi seguro que pagas de más en más de una línea.</strong> Merece la pena mirarla.'
+    '<strong>Conoces bien tu factura.</strong> Pero conocerla no quiere decir que esté bien: el cargo de 8,08 € que pagó mi padre durante 14 meses estaba a la vista y nadie lo vio.',
+    '<strong>Hay cosas de tu factura que nadie está vigilando.</strong> Justo ahí es donde se esconden las 4 formas silenciosas de pagar la luz de más (te las mando al correo, con facturas reales).',
+    '<strong>Tu factura va sola: nadie la está mirando.</strong> Si pagas de más, nadie te va a avisar. No digo que pagues de más: digo que no lo sabes.'
   ];
   var URL='https://assets.mailerlite.com/jsonp/2452730/forms/206730825943745675/subscribe';
   var i=0, ans=[];
   function $(id){return document.getElementById(id);}
   function sig(n,x){try{if(typeof fbq==='function')fbq('trackCustom',n,x||{});}catch(e){}}
   function score(){var s=0;for(var k=0;k<ans.length;k++)s+=ans[k];return s;}
-  function band(s){return s<=1?BANDS[0]:(s<=3?BANDS[1]:BANDS[2]);}
+  function band(s){return s===0?BANDS[0]:(s<=3?BANDS[1]:BANDS[2]);}
   function show(){
-    $('q-n').textContent='Pregunta '+(i+1)+' de 7 · ¿Te pasa?';
+    $('q-n').textContent='Pregunta '+(i+1)+' de 7 · ¿Lo sabes?';
     $('q-text').textContent=Q[i];
     $('q-bar').style.width=Math.round(i/7*100)+'%';
     $('q-back').hidden=(i===0);
