@@ -466,6 +466,7 @@
       <div id="r-ask">
         <form id="r-form" novalidate method="post" action="https://assets.mailerlite.com/jsonp/2452730/forms/206769979100497149/subscribe">
           <label for="r-email" style="font-weight:700;font-size:17px;display:block;margin-bottom:4px">¿A qué correo te mando el estudio?</label>
+          <input type="text" id="r-web" name="sv_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <input type="email" id="r-email" name="fields[email]" placeholder="Tu correo" autocomplete="email" inputmode="email" required>
           <button class="qbtn" type="submit" id="r-send">Quiero que me la leas</button>
           <p class="qmsg" id="r-msg" aria-live="polite"></p>
@@ -536,6 +537,7 @@
   $('r-form').addEventListener('submit',function(ev){
     ev.preventDefault();
     var v=($('r-email').value||'').trim(), msg=$('r-msg'), btn=$('r-send');
+    if(($('r-web').value||'').length){$('r-ask').hidden=true;$('r-done').hidden=false;return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){msg.className='qmsg err';msg.textContent='Revisa el correo, falta algo.';return;}
     btn.disabled=true;btn.textContent='Enviando...';msg.textContent='';
     var body=new URLSearchParams(); body.append('fields[email]',v); body.append('ml-submit','1'); body.append('anticsrf','true');
