@@ -415,7 +415,6 @@
   .testis blockquote { margin: 0 0 18px; padding: 14px 18px; background: #fff; border-left: 3px solid var(--orange); font-size: 17px; line-height: 1.5; color: var(--ink); }
   .testis cite { display: block; margin-top: 6px; font-style: normal; font-size: 14px; color: var(--ink-mute); }
 </style>
-</head>
 <style>
   .quiz-hero { padding: 34px 0 10px; }
   .quiz-kicker { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--orange); margin-bottom: 14px; }
@@ -464,15 +463,29 @@
     <p class="quiz-sub">Una foto con el móvil basta. Te contesto el mismo día.</p>
 
     <div class="qcard" id="rev">
-      <a class="qbtn" href="https://wa.me/34672907594?text=Hola%20Sergio%2C%20te%20mando%20la%20factura%20de%20la%20luz%20de%20mi%20casa%20(factura)" target="_blank" rel="noopener" data-wa="hero" style="display:block;text-align:center;text-decoration:none;background:#1E8E3E;margin:4px 0 12px">Mandar la foto por WhatsApp</a>
-      <p class="qres" style="text-align:center">Al <strong style="white-space:nowrap">672&nbsp;90&nbsp;75&nbsp;94</strong>. Una foto de cada página de la factura.</p>
-      <p class="qnote" style="text-align:center">¿Mejor por correo? Mándala a <a href="mailto:sergio@sergiovega.es?subject=Mi%20factura%20de%20la%20luz%20(factura)" data-wa="correo">sergio@sergiovega.es</a>.</p>
-      <p class="qnote" style="text-align:center">En menos de una hora te digo «recibida», y el mismo día tienes el estudio por escrito.</p>
+      <div id="r-ask">
+        <form id="r-form" novalidate method="post" action="https://assets.mailerlite.com/jsonp/2452730/forms/206769979100497149/subscribe">
+          <label for="r-email" style="font-weight:700;font-size:17px;display:block;margin-bottom:4px">¿A qué correo te mando el estudio?</label>
+          <input type="email" id="r-email" name="fields[email]" placeholder="Tu correo" autocomplete="email" inputmode="email" required>
+          <button class="qbtn" type="submit" id="r-send">Quiero que me la leas</button>
+          <p class="qmsg" id="r-msg" aria-live="polite"></p>
+        </form>
+        <p class="qnote">Solo tu correo. Te llega cómo mandarme la factura, el estudio por escrito y algún correo mío. Baja cuando quieras. <a href="/privacy">Privacidad</a>.</p>
+      </div>
+      <div id="r-done" hidden>
+        <p class="qok">Hecho. Ahora mándame la factura.</p>
+        <p class="qres">Por WhatsApp con el botón de abajo, o contestando al correo que te acaba de llegar con la foto o el PDF (si en un minuto no está, mira en spam).</p>
+      </div>
+      <div class="wa-box" style="border-top:1px solid #eee;margin-top:16px;padding-top:14px">
+        <p class="qnote" style="text-align:center;margin:0 0 8px">¿Tienes la factura a mano? Mándamela ya:</p>
+        <a class="qbtn" href="https://wa.me/34672907594?text=Hola%20Sergio%2C%20te%20mando%20la%20factura%20de%20la%20luz%20de%20mi%20casa%20(factura)" target="_blank" rel="noopener" data-wa="hero" style="display:block;text-align:center;text-decoration:none;background:#1E8E3E;margin:0 0 8px">Mandar la foto por WhatsApp</a>
+        <p class="qnote" style="text-align:center">Al <strong style="white-space:nowrap">672&nbsp;90&nbsp;75&nbsp;94</strong>. Una foto de cada página de la factura. El mismo día tienes el estudio por escrito.</p>
+      </div>
     </div>
 
     <ul class="rev-list">
       <li><strong>Gratis.</strong> A ti no te cuesta nada: si decides cambiar, me paga la compañía.</li>
-      <li><strong>Por escrito y el mismo día:</strong> cuánto pagas de más, en qué línea y qué haría yo.</li>
+      <li><strong>Por escrito y el mismo día:</strong> si pagas de más, en qué línea y qué haría yo.</li>
       <li><strong>Si está bien, te lo digo.</strong></li>
     </ul>
   </div>
@@ -515,7 +528,29 @@
 </footer>
 
 <script>
-/* Sin formulario: el correo se pide al recibir la factura. Lead al pulsar WhatsApp o correo, para que Meta optimice esta variante (decisión pendiente de Sergio). */
+(function(){
+  var URL='https://assets.mailerlite.com/jsonp/2452730/forms/206769979100497149/subscribe';
+  function $(id){return document.getElementById(id);}
+  function sig(n,x){try{if(typeof fbq==='function')fbq('trackCustom',n,x||{});}catch(e){}}
+  var typed=false; $('r-email').addEventListener('input',function(){if(!typed){typed=true;sig('RevEmailTyped');}});
+  $('r-form').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var v=($('r-email').value||'').trim(), msg=$('r-msg'), btn=$('r-send');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){msg.className='qmsg err';msg.textContent='Revisa el correo, falta algo.';return;}
+    btn.disabled=true;btn.textContent='Enviando...';msg.textContent='';
+    var body=new URLSearchParams(); body.append('fields[email]',v); body.append('ml-submit','1'); body.append('anticsrf','true');
+    fetch(URL,{method:'POST',body:body,headers:{'Accept':'application/json'}})
+      .then(function(r){return r.json();})
+      .then(function(j){ if(!(j&&j.success))throw new Error('ml');
+        $('r-ask').hidden=true; $('r-done').hidden=false;
+        try{if(typeof fbq==='function')fbq('track','Lead');}catch(e){} sig('RevLead'); })
+      .catch(function(){ btn.disabled=false; btn.textContent='Quiero que me la leas'; msg.className='qmsg err';
+        msg.textContent='No ha salido desde este móvil. Vuelve a probar o mándame la foto por WhatsApp con el botón de abajo.'; sig('RevSendError'); });
+  });
+})();
+</script>
+<script>
+/* Lead también al pulsar WhatsApp (como en la versión de Fable): quien manda la factura directo cuenta como resultado para Meta. */
 document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[data-wa]'):null;if(!a)return;try{if(typeof fbq==='function'){fbq('track','Contact');fbq('trackCustom','WhatsAppClick',{donde:a.getAttribute('data-wa')});fbq('track','Lead');}}catch(e){}});
 </script>
 </body>
