@@ -31,6 +31,7 @@
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '1821994165872929');
   fbq('track', 'PageView');
+window.svLead=function(p){try{if(localStorage.getItem('svLead'))return;localStorage.setItem('svLead',String(Date.now()));}catch(e){}if(typeof fbq==='function')fbq('track','Lead',p||{});};
 </script>
 <noscript><img height="1" width="1" style="display:none"
   src="https://www.facebook.com/tr?id=1821994165872929&ev=PageView&noscript=1"
@@ -544,7 +545,7 @@
     function fireLead() {
       if (leadFired) return;
       leadFired = true;
-      if (typeof fbq === 'function') fbq('track', 'Lead');
+      if (typeof fbq === 'function') svLead();
     }
     // Path 1: MailerLite custom success event, if emitted
     document.addEventListener('mlsl_form_success', fireLead);
@@ -655,7 +656,7 @@
     var ALT = 'Or get it by <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp</a> or <a href="' + MAIL + '">email</a>.';
 
     function sig(name, extra){ try { if (typeof fbq === 'function') fbq('trackCustom', name, extra || {}); } catch(e){} }
-    function lead(){ try { if (typeof fbq === 'function') fbq('track', 'Lead'); } catch(e){} }
+    function lead(){ try { if (typeof fbq === 'function') svLead(); } catch(e){} }
 
     function build(box){
       var w = document.createElement('div');

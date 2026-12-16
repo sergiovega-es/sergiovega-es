@@ -22,6 +22,7 @@
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '1821994165872929');
   fbq('track', 'PageView');
+window.svLead=function(p){try{if(localStorage.getItem('svLead'))return;localStorage.setItem('svLead',String(Date.now()));}catch(e){}if(typeof fbq==='function')fbq('track','Lead',p||{});};
 </script>
 <noscript><img height="1" width="1" style="display:none"
   src="https://www.facebook.com/tr?id=1821994165872929&ev=PageView&noscript=1"
@@ -582,7 +583,7 @@
       .then(function(j){
         if(!(j&&j.success))throw new Error('ml');
         $('q-mail').hidden=true;$('q-done').hidden=false;
-        try{if(typeof fbq==='function')fbq('track','Lead');}catch(e){}
+        try{if(typeof fbq==='function')svLead();}catch(e){}
         sig('TestLead',{puntos:score()});
       })
       .catch(function(){
@@ -592,7 +593,7 @@
       });
   });
 })();
-document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[data-wa]'):null;if(!a)return;try{if(typeof fbq==='function'){fbq('track','Contact');if(a.getAttribute('data-lead'))fbq('track','Lead',{content_name:'WhatsApp test'});fbq('trackCustom','WhatsAppClick',{donde:a.getAttribute('data-wa')});}}catch(e){}});
+document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[data-wa]'):null;if(!a)return;try{if(typeof fbq==='function'){fbq('track','Contact');if(a.getAttribute('data-lead'))svLead({content_name:'WhatsApp test'});fbq('trackCustom','WhatsAppClick',{donde:a.getAttribute('data-wa')});}}catch(e){}});
 </script>
 </body>
 </html>

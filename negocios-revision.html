@@ -22,6 +22,7 @@
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '1821994165872929');
   fbq('track', 'PageView');
+window.svLead=function(p){try{if(localStorage.getItem('svLead'))return;localStorage.setItem('svLead',String(Date.now()));}catch(e){}if(typeof fbq==='function')fbq('track','Lead',p||{});};
 </script>
 <noscript><img height="1" width="1" style="display:none"
   src="https://www.facebook.com/tr?id=1821994165872929&ev=PageView&noscript=1"
@@ -541,7 +542,7 @@
       .then(function(r){return r.json();})
       .then(function(j){ if(!(j&&j.success))throw new Error('ml');
         $('r-ask').hidden=true; $('r-done').hidden=false;
-        try{if(typeof fbq==='function')fbq('track','Lead');}catch(e){} sig('RevLead'); })
+        try{if(typeof fbq==='function')svLead();}catch(e){} sig('RevLead'); })
       .catch(function(){ btn.disabled=false; btn.textContent='Quiero que me la leas'; msg.className='qmsg err';
         msg.innerHTML='No ha salido desde este móvil. Vuelve a probar o mándame la foto por <a href="https://wa.me/34672907594?text=Hola%20Sergio%2C%20te%20mando%20la%20factura%20de%20la%20luz%20de%20mi%20negocio%20(web%20revisi%C3%B3n)" target="_blank" rel="noopener" data-wa="error">WhatsApp</a>.'; sig('RevSendError'); });
   });
