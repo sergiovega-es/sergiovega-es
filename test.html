@@ -468,44 +468,46 @@ window.svLead=function(p){try{if(localStorage.getItem('svLead'))return;localStor
       <h1>Miras tu factura de la luz y no sabrías decir <span class="highlight">qué pagas en la mitad de las líneas</span>.</h1>
       <p class="hero-sub">7 preguntas de «lo sé» o «no lo sé». Un minuto. Cada «no lo sé» es una parte de tu factura que nadie está vigilando.</p>
       <ul class="hero-bullets">
-        <li><span>Casos reales de casas de aquí: <strong>113&nbsp;€</strong> en un cargo que nadie pidió, una factura que pasó de <strong>75&nbsp;€ a 235,87&nbsp;€</strong>, otra con el precio <strong>al doble</strong> a mitad de mes.</span></li>
+        <li><span>Caso real: una casa pagó <strong>90,70&nbsp;€</strong>. Con su tarifa de antes, <strong>131,84&nbsp;€</strong>. Otro: un cargo de 8,08&nbsp;€ al mes que nadie pidió. En 14 meses, <strong>113&nbsp;€</strong>.</span></li>
         <li><span>Si tu factura está bien, <strong>te lo digo</strong>. Sin centralita ni comerciales.</span></li>
       </ul>
 
       <div class="qcard" id="quiz">
-        <div id="q-start">
-          <button class="qbtn" id="q-go" type="button">Empezar el test</button>
-          <p class="qnote">Ves tu resultado al momento, sin dar tu correo.</p>
-        </div>
-        <div id="q-ask" hidden>
-          <div class="qprog"><i id="q-bar"></i></div>
-          <div class="qn" id="q-n"></div>
-          <p class="qq" id="q-text"></p>
-          <div class="qrow">
-            <button class="qbtn" type="button" data-a="0">Sí, lo sé</button>
-            <button class="qbtn" type="button" data-a="1">No lo sé</button>
-          </div>
-          <button class="qback" id="q-back" type="button" hidden>← Volver a la anterior</button>
-        </div>
-        <div id="q-gate" hidden>
-          <div class="qn">Test terminado</div>
-          <div>Cosas de tu factura que nadie vigila:</div>
-          <div class="qscore"><span id="q-score">0</span> de 7</div>
-          <p class="qres" id="q-band"></p>
-          <p class="qres"><strong>La respuesta está en tu factura.</strong> Mándame una foto y el mismo día te digo por escrito si pagas algo de más. Si está bien, también te lo digo.</p>
-          <a class="qbtn" href="https://wa.me/34672907594?text=Hola%20Sergio%2C%20te%20mando%20una%20foto%20de%20mi%20factura%20de%20la%20luz%20(test)" target="_blank" rel="noopener" data-wa="resultado" data-lead="1" style="display:block;text-align:center;text-decoration:none;background:#25A244;margin-top:6px">Mandar la foto por WhatsApp</a>
-          <div id="q-mail">
-            <p class="qres" style="margin-top:22px"><strong>¿No tienes la factura a mano?</strong> Déjame tu correo: te mando qué significa tu resultado y la guía con las 4 formas en que una casa paga la luz de más. Y me mandas la factura cuando la tengas.</p>
-            <form id="q-form" novalidate>
-              <input type="email" id="q-email" placeholder="Tu correo" autocomplete="email" inputmode="email" required>
-              <button class="qbtn" type="submit" id="q-send" style="background:#fff;color:var(--ink,#1a1a1a);border:2px solid #CFC8BE">Mándamelo al correo</button>
-              <p class="qmsg" id="q-msg" aria-live="polite"></p>
-            </form>
-            <p class="qnote">Solo tu correo. Te llega el resultado, la guía y algún correo mío. Baja cuando quieras. <a href="/privacy">Privacidad</a>.</p>
-          </div>
-          <p class="qok" id="q-done" hidden>Hecho. Te va al correo el resultado y la guía (si en un minuto no está, mira en spam). Y si quieres ir más rápido, la foto por WhatsApp de arriba.</p>
-        </div>
+      <div id="q-start">
+        <button class="qbtn" id="q-go" type="button">Empezar el test</button>
+        <p class="qnote">Al final te digo qué significa tu resultado y qué mirar en tu factura.</p>
       </div>
+      <div id="q-ask" hidden>
+        <div class="qprog"><i id="q-bar"></i></div>
+        <div class="qn" id="q-n"></div>
+        <p class="qq" id="q-text"></p>
+        <div class="qrow">
+          <button class="qbtn" type="button" data-a="0">Sí, lo sé</button>
+          <button class="qbtn" type="button" data-a="1">No lo sé</button>
+        </div>
+        <button class="qback" id="q-back" type="button" hidden>← Volver a la anterior</button>
+      </div>
+      <div id="q-gate" hidden>
+        <div class="qn">Test terminado</div>
+        <div>Cosas de tu factura que nadie vigila:</div>
+        <div class="qscore"><span id="q-score">0</span> de 7</div>
+        <p class="qres">Déjame tu correo y te mando <strong>qué significa tu resultado</strong> y la guía con las 4 formas en que una casa paga la luz de más, con facturas reales.</p>
+        <form id="q-form" novalidate>
+          <input type="email" id="q-email" placeholder="Tu correo" autocomplete="email" inputmode="email" required>
+          <button class="qbtn" type="submit" id="q-send">Ver mi resultado</button>
+          <p class="qmsg" id="q-msg" aria-live="polite"></p>
+        </form>
+        <p class="qnote">Solo tu correo. Te llega el resultado, la guía y algún correo mío. Baja cuando quieras. <a href="/privacy">Privacidad</a>.</p>
+        <p class="wa-alt">¿Te va mejor WhatsApp? <a href="https://wa.me/34672907594?text=Hola%20Sergio%2C%20te%20mando%20una%20foto%20de%20mi%20factura%20de%20la%20luz%20(test)" target="_blank" rel="noopener" data-wa="gate">Mándame una foto de tu factura</a> y te digo cómo está.</p>
+      </div>
+      <div id="q-done" hidden>
+        <p class="qok">Hecho. Te va al correo el resultado y la guía (si en un minuto no está, mira en spam).</p>
+        <div>Cosas de tu factura que nadie vigila: <strong><span id="q-score2">0</span> de 7</strong>.</div>
+        <p class="qres" id="q-band"></p>
+        <p class="qres"><strong>La respuesta está en tu factura.</strong> Mándame una foto y el mismo día te digo por escrito si pagas algo de más. Si está bien, también te lo digo.</p>
+        <a class="qbtn" href="https://wa.me/34672907594?text=Hola%20Sergio%2C%20te%20mando%20una%20foto%20de%20mi%20factura%20de%20la%20luz%20(test)" target="_blank" rel="noopener" data-wa="done" style="display:block;text-align:center;text-decoration:none;background:#25A244;margin-top:6px">Mandar la foto por WhatsApp</a>
+      </div>
+    </div>
     </div>
     <div>
       <div class="pdf-mockup">
@@ -622,7 +624,7 @@ window.svLead=function(p){try{if(localStorage.getItem('svLead'))return;localStor
   ];
   var BANDS=[
     '<strong>Conoces bien tu factura.</strong> Pero conocerla no quiere decir que esté bien: el cargo de 8,08 € que pagó mi padre durante 14 meses estaba a la vista y nadie lo vio.',
-    '<strong>Hay cosas de tu factura que nadie está vigilando.</strong> Justo ahí es donde se esconden las 4 formas silenciosas de pagar la luz de más.',
+    '<strong>Hay cosas de tu factura que nadie está vigilando.</strong> Justo ahí es donde se esconden las 4 formas silenciosas de pagar la luz de más (te las mando al correo, con facturas reales).',
     '<strong>Tu factura va sola: nadie la está mirando.</strong> Si pagas de más, nadie te va a avisar. No digo que pagues de más: digo que no lo sabes.'
   ];
   var URL='https://assets.mailerlite.com/jsonp/2452730/forms/206730825943745675/subscribe';
@@ -642,7 +644,7 @@ window.svLead=function(p){try{if(localStorage.getItem('svLead'))return;localStor
     b.addEventListener('click',function(){
       ans[i]=+b.getAttribute('data-a'); i++;
       if(i<7){show();if(i===4)sig('TestHalf');}
-      else{$('q-bar').style.width='100%';$('q-ask').hidden=true;$('q-gate').hidden=false;$('q-score').textContent=score();$('q-band').innerHTML=band(score());sig('TestDone',{puntos:score()});}
+      else{$('q-bar').style.width='100%';$('q-ask').hidden=true;$('q-gate').hidden=false;$('q-score').textContent=score();sig('TestDone',{puntos:score()});}
     });
   });
   $('q-back').addEventListener('click',function(){if(i>0){i--;ans.length=i;show();}});
@@ -657,18 +659,18 @@ window.svLead=function(p){try{if(localStorage.getItem('svLead'))return;localStor
       .then(function(r){return r.json();})
       .then(function(j){
         if(!(j&&j.success))throw new Error('ml');
-        $('q-mail').hidden=true;$('q-done').hidden=false;
-        try{if(typeof fbq==='function')svLead();}catch(e){}
+        $('q-gate').hidden=true;$('q-done').hidden=false;$('q-score2').textContent=score();$('q-band').innerHTML=band(score());
+        try{if(typeof fbq==='function')fbq('track','Lead');}catch(e){}
         sig('TestLead',{puntos:score()});
       })
       .catch(function(){
-        btn.disabled=false;btn.textContent='Mándamelo al correo';msg.className='qmsg err';
+        btn.disabled=false;btn.textContent='Ver mi resultado';msg.className='qmsg err';
         msg.innerHTML='No ha salido desde este móvil. Vuelve a probar o mándame una foto de tu factura por <a href="https://wa.me/34672907594?text=Hola%20Sergio%2C%20te%20mando%20una%20foto%20de%20mi%20factura%20de%20la%20luz%20(test)" target="_blank" rel="noopener" data-wa="error">WhatsApp</a>.';
         sig('TestSendError');
       });
   });
 })();
-document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[data-wa]'):null;if(!a)return;try{if(typeof fbq==='function'){fbq('track','Contact');if(a.getAttribute('data-lead'))svLead({content_name:'WhatsApp test'});fbq('trackCustom','WhatsAppClick',{donde:a.getAttribute('data-wa')});}}catch(e){}});
+document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[data-wa]'):null;if(!a)return;try{if(typeof fbq==='function'){fbq('track','Contact');fbq('trackCustom','WhatsAppClick',{donde:a.getAttribute('data-wa')});}}catch(e){}});
 </script>
 <script>
 document.getElementById('q-go2').addEventListener('click',function(ev){ev.preventDefault();document.getElementById('quiz').scrollIntoView({behavior:'smooth',block:'center'});var s=document.getElementById('q-start');if(s&&!s.hidden)document.getElementById('q-go').click();});
